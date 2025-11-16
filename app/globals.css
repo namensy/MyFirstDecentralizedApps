@@ -24,3 +24,13 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@layer base {
+  button[data-headlessui-state] {
+    @apply cursor-pointer;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+}
