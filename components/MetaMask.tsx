@@ -5,6 +5,7 @@ import { useAccount, useConnect, useDisconnect, useEnsAvatar, useEnsName } from 
 import { Button, Dialog, DialogPanel, DialogTitle } from '@headlessui/react'
 import { useState } from 'react'
 import Link from 'next/link'
+import { GoogleLogin } from './GoogleLogin'
 
 
 export const MetamaskButton = () => {
@@ -16,7 +17,7 @@ export const MetamaskButton = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false)
 
   return (
-    <div>
+    <div className='fel'>
       {address ? (
         <div className='flex gap-3'>
           {ensAvatar && <Image src={ensAvatar} alt='ENS Avatar' />}
@@ -29,7 +30,7 @@ export const MetamaskButton = () => {
         <>
           <div className='flex gap-3'>
             <Image src="/images/wallet.png" alt='Wallet icon' width={24} height={24} className='invert' />
-            <button onClick={() => setIsOpen(true)}>Connect Wallet</button>
+            <Button onClick={() => setIsOpen(true)}>Connect Wallet</Button>
           </div>
           <Dialog open={isOpen} onClose={() => setIsOpen(false)} className="relative z-50">
             <div className="fixed inset-0 flex w-screen items-center justify-center p-4">
@@ -48,10 +49,12 @@ export const MetamaskButton = () => {
                     </Button>
                   </div>
                 ))}
-                <Link href="https://metamask.io/download" target='_blank' className="flex justify-center items-center gap-2 w-full hover:-translate-y-0.5 transition">
+                <a href="https://metamask.io/download" target='_blank' className="flex justify-center items-center gap-2 w-full hover:-translate-y-0.5 transition">
                   <Image src="/images/wallet.png" alt='Wallet icon' width={20} height={20} className='brightness-150 invert-40' />
-                  <span className='tracking-wide text-[#808080]'>I don&apos;t have a wallet</span>
-                </Link>
+                  <span className='tracking-wide text-[#808080]'>Don&apos;t have a wallet ?</span>
+                  <p className='text-center mb-0 text-[#808080]'>or</p>
+                </a>
+                <GoogleLogin />
               </DialogPanel>
             </div>
           </Dialog>

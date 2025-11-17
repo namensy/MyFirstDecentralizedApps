@@ -9,9 +9,7 @@ export const metadata = {
 const page = async () => {
 
   return (
-    <div>
-      <Crypto />
-    </div>
+    <Crypto />
   )
 }
 

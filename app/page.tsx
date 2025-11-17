@@ -5,14 +5,14 @@ import { Dialog, DialogPanel } from '@headlessui/react'
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
 import Image from 'next/image'
 import { MetamaskButton } from '@/components/MetaMask'
-import { GoogleLogin } from '@/components/GoogleLogin'
+import Link from 'next/link'
 
 
 const navigation = [
-  { name: 'Product', href: '#' },
-  { name: 'Features', href: '#' },
-  { name: 'Marketplace', href: '#' },
-  { name: 'Company', href: '#' },
+  { name: 'Home', href: '/' },
+  { name: 'Cryptocurrency', href: '/cryptocurrency' },
+  { name: 'About', href: '#about' },
+  { name: 'Contact', href: '#contact' },
 ]
 
 export default function Example() {
@@ -24,8 +24,8 @@ export default function Example() {
         <nav aria-label="Global" className="flex items-center justify-between p-6 lg:px-8">
           <div className="flex lg:flex-1">
             <a href="#" className="-m-1.5 p-1.5">
-              <span className="sr-only">My Company</span>
-              <Image src="/images/rabbit.png" alt="Rabbit Logo" width={36} height={36} />
+              <span className="sr-only">Crypto DApp</span>
+              <Image src="/images/rabbit.png" alt="Crypto DApp Logo" width={36} height={36} />
             </a>
           </div>
           <div className="flex lg:hidden">
@@ -54,8 +54,8 @@ export default function Example() {
           <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-gray-900 p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-100/10">
             <div className="flex items-center justify-between">
               <a href="#" className="-m-1.5 p-1.5">
-                <span className="sr-only">Your Company</span>
-                <Image src="/images/rabbit.png" alt="Rabbit Logo" width={36} height={36} />
+                <span className="sr-only">Crypto DApp</span>
+                <Image src="/images/rabbit.png" alt="Crypto DApp Logo" width={36} height={36} />
               </a>
               <button
                 type="button"
@@ -70,13 +70,13 @@ export default function Example() {
               <div className="-my-6 divide-y divide-white/10">
                 <div className="space-y-2 py-6">
                   {navigation.map((item) => (
-                    <a
+                    <Link
                       key={item.name}
                       href={item.href}
                       className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-white hover:bg-white/5"
                     >
                       {item.name}
-                    </a>
+                    </Link>
                   ))}
                 </div>
                 <div className="py-6">
@@ -104,34 +104,33 @@ export default function Example() {
         <div className="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
           <div className="hidden sm:mb-8 sm:flex sm:justify-center">
             <div className="relative rounded-full px-3 py-1 text-sm/6 text-gray-400 ring-1 ring-white/10 hover:ring-white/20">
-              Announcing our next round of funding.{' '}
-              <a href="#" className="font-semibold text-indigo-400">
+              🚀 Connect Your Web3 Wallet & Explore Crypto Markets{' '}
+              <Link href="/cryptocurrency" className="font-semibold text-indigo-400">
                 <span aria-hidden="true" className="absolute inset-0" />
-                Read more <span aria-hidden="true">&rarr;</span>
-              </a>
+                View Markets <span aria-hidden="true">&rarr;</span>
+              </Link>
             </div>
           </div>
           <div className="text-center mb-15">
             <h1 className="text-5xl font-semibold tracking-tight text-balance text-white sm:text-7xl">
-              Data to enrich your online business
+              Your Gateway to Web3 & Cryptocurrency
             </h1>
             <p className="mt-8 text-lg font-medium text-pretty text-gray-400 sm:text-xl/8">
-              Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet
-              fugiat veniam occaecat.
+              Connect your MetaMask wallet, sign in with Google, and explore real-time cryptocurrency market data.
+              Built with Next.js, Wagmi, and TanStack Query for seamless Web3 experience.
             </p>
             <div className="mt-10 flex items-center justify-center gap-x-6">
-              <a
-                href="#"
+              <Link
+                href="/cryptocurrency"
                 className="rounded-md bg-indigo-500 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
               >
-                Get started
-              </a>
-              <a href="#" className="text-sm/6 font-semibold text-white">
+                Explore Crypto Markets
+              </Link>
+              <a href="#about" className="text-sm/6 font-semibold text-white">
                 Learn more <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
-          <GoogleLogin />
         </div>
         <div
           aria-hidden="true"
